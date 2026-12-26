@@ -28,26 +28,8 @@ $this->layout('partials::layouts/main', [
         within one business day.
     </p>
 
-    <!-- Book a call. Two-track grid, never twelve: eleven gaps at 40px overflows
-         a phone before the content gets a chance to. -->
-    <div class="mt-12 grid grid-cols-1 gap-x-10 gap-y-6 border-t border-rule pt-10 sm:grid-cols-[3fr_9fr]">
-        <div>
-            <p class="smallcaps-lg">book a call</p>
-        </div>
-        <div>
-            <p class="max-w-prose text-[1.0625rem] leading-relaxed text-muted-foreground">
-                Prefer to talk? Grab 20 minutes on my calendar.
-            </p>
-            <div class="mt-8">
-                <a href="https://calendar.app.google/34ac2uYtwsR1NiTV6" target="_blank" rel="noreferrer noopener" class="btn-arrow btn-arrow--accent">Book a 20-minute call</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="mt-12 flex items-center gap-6">
-        <div class="hairline flex-1"></div>
-        <p class="smallcaps">or</p>
-        <div class="hairline flex-1"></div>
+    <div class="mt-8">
+        <a href="https://calendar.app.google/34ac2uYtwsR1NiTV6" target="_blank" rel="noreferrer noopener" class="btn-arrow btn-arrow--accent">Book a 20-minute call</a>
     </div>
 
     <!-- Send a message -->
@@ -56,43 +38,39 @@ $this->layout('partials::layouts/main', [
             <p class="smallcaps-lg">send a message</p>
         </div>
         <div>
-            <p class="max-w-prose text-[1.0625rem] leading-relaxed text-muted-foreground">
-                Send a note and I&rsquo;ll get back to you within one business day.
-            </p>
-
             <form
                 name="contact"
                 method="POST"
                 netlify
                 netlify-honeypot="bot-field"
                 action="/thanks/"
-                class="mt-8 space-y-6 max-w-prose"
+                class="space-y-6 max-w-prose"
             >
                 <input type="hidden" name="form-name" value="contact" />
-                <p class="visually-hidden">
+                <p hidden>
                     <label>Don&rsquo;t fill this out: <input name="bot-field" /></label>
                 </p>
 
                 <div class="space-y-2">
                     <label for="contact-name" class="smallcaps block">name</label>
-                    <input type="text" id="contact-name" name="name" required autocomplete="name"
-                           class="w-full border-0 border-b border-rule bg-transparent py-2 text-base text-foreground transition-colors focus:border-foreground focus:outline-none focus:ring-0">
+                    <input data-slot="input" type="text" id="contact-name" name="name" required autocomplete="name"
+                           class="w-full border-0 border-b py-2 text-base transition-colors">
                 </div>
 
                 <div class="space-y-2">
                     <label for="contact-email" class="smallcaps block">email</label>
-                    <input type="email" id="contact-email" name="email" required autocomplete="email"
-                           class="w-full border-0 border-b border-rule bg-transparent py-2 text-base text-foreground transition-colors focus:border-foreground focus:outline-none focus:ring-0">
+                    <input data-slot="input" type="email" id="contact-email" name="email" required autocomplete="email"
+                           class="w-full border-0 border-b py-2 text-base transition-colors">
                 </div>
 
                 <div class="space-y-2">
                     <label for="contact-message" class="smallcaps block">message</label>
-                    <textarea id="contact-message" name="message" rows="4" required
-                              class="w-full border border-rule bg-transparent px-4 py-3 text-base text-foreground transition-colors focus:border-foreground focus:outline-none focus:ring-0"></textarea>
+                    <textarea data-slot="textarea" id="contact-message" name="message" rows="4" required
+                              class="w-full border px-4 py-3 text-base transition-colors"></textarea>
                 </div>
 
                 <div class="pt-2">
-                    <button type="submit" class="btn-arrow btn-arrow--accent">Send</button>
+                    <button data-slot="button" type="submit" class="btn-arrow btn-arrow--accent">Send message</button>
                 </div>
             </form>
         </div>
@@ -104,7 +82,7 @@ $this->layout('partials::layouts/main', [
       'sheetNo'    => 'A-04',
       'sheetFile'  => 'pages/contact.php',
       'sheetTitle' => 'shane logsdon &middot; contact',
-      'sheetMeta'  => 'Louisville, Kentucky &middot; replies within one business day &middot; <a class="link-quiet" href="https://www.linkedin.com/in/shanelogsdon" target="_blank" rel="noreferrer noopener">linkedin</a> &middot; <a class="link-quiet" href="/about/">what I work on</a>',
+      'sheetMeta'  => 'Louisville, Kentucky &middot; <a class="link-quiet" href="https://www.linkedin.com/in/shanelogsdon" target="_blank" rel="noreferrer noopener">linkedin</a> &middot; <a class="link-quiet" href="/about/">what I work on</a>',
       'sheetRevFallback'  => '18',
       'sheetDateFallback' => '2026-07-28',
   ]); ?>

@@ -1,0 +1,36 @@
+/* MIT, slogsdon/detent-ui 875835e. Selected rules from src/theme/ui-sdk.css
+   and src/recipes/app.css for the static site. See LICENSE. */
+@layer ui-sdk, detent;
+
+:root {
+  --ui-foreground: var(--detent-color-text);
+  --ui-border: var(--detent-color-border);
+  --ui-radius: var(--detent-radius-control);
+}
+
+@layer detent {
+  [data-slot='detent-app'] {
+    min-block-size: var(--detent-size-viewport-block);
+    color: var(--detent-color-text);
+    font-family: var(--detent-font-sans);
+  }
+
+  :where([data-slot='button']) {
+    border-radius: var(--detent-radius-control);
+  }
+
+  :is(a, summary):focus-visible,
+  :where([data-slot]):focus-visible {
+    outline: var(--detent-focus-width) solid var(--detent-color-accent);
+    outline-offset: var(--detent-focus-offset);
+    box-shadow: none;
+  }
+
+  /* Compact controls are for fine pointers; on touch, anything pressed keeps the 44px target. */
+  @media (pointer: coarse) {
+    [data-slot='button'] {
+      block-size: auto;
+      min-block-size: var(--detent-size-target);
+    }
+  }
+}

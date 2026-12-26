@@ -1,0 +1,68 @@
+/* The publication owns the palette and type. Resolve roles on the same
+   element as the ui-sdk aliases, including when the token source changes. */
+:root {
+  --detent-color-text: var(--color-ink);
+  --detent-color-border: var(--color-rule);
+  --detent-color-accent: var(--color-accent);
+  --detent-font-sans: theme('fontFamily.sans');
+  --detent-radius-control: 0px;
+  --detent-focus-width: 2px;
+  --detent-focus-offset: 2px;
+  --detent-size-target: 2.75rem;
+  --detent-size-viewport-block: 100vh;
+  scrollbar-gutter: stable;
+  scroll-padding-block-start: calc(4rem + env(safe-area-inset-top));
+}
+
+:where(html, [data-slot='detent-app'] *) {
+  scrollbar-width: thin;
+}
+
+.inversion {
+  --detent-color-accent: var(--color-surface);
+}
+
+:is([data-slot='input'], [data-slot='textarea']) {
+  color: var(--ui-foreground);
+  background: transparent;
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius);
+  min-block-size: var(--detent-size-target);
+}
+
+:is([data-slot='input'], [data-slot='textarea']):focus {
+  border-color: var(--ui-foreground);
+  outline: var(--detent-focus-width) solid var(--detent-color-accent);
+  outline-offset: var(--detent-focus-offset);
+}
+
+/* One real link per destination. Only the primary hit area grows. */
+[data-slot='detent-entry'] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-slot='detent-entry'] [data-slot='detent-entry-link'] {
+  position: static;
+}
+
+[data-slot='detent-entry-link']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+[data-slot='detent-entry'] a:not([data-slot='detent-entry-link']) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-slot='detent-entry-link']:focus-visible {
+  outline: none;
+  text-decoration-color: currentColor;
+}
+
+[data-slot='detent-entry-link']:focus-visible::after {
+  outline: var(--detent-focus-width) solid var(--detent-color-accent);
+  outline-offset: var(--detent-focus-offset);
+}

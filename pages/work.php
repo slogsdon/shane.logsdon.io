@@ -113,9 +113,7 @@ $projectTotal = count($projects);
     </h1>
 
     <p class="mt-6 max-w-prose text-[1.0625rem] leading-[1.6] text-ink-soft">
-        Each row links out to the thing itself, to its source, or to the piece I wrote about
-        building it. <?= $projectTotal ?> on file. The open-source tools also have their own
-        pages in the <a class="link-quiet" href="https://projects.logsdon.io/">project collection</a>.
+        Find the open-source tools in the <a class="link-quiet" href="https://projects.logsdon.io/">project collection</a>.
     </p>
 
     <!-- The field is the list. Two-track rows: folio, then the project. -->
@@ -125,11 +123,11 @@ $projectTotal = count($projects);
             $external = str_starts_with($p['href'], 'http');
             $rel = $external ? ' target="_blank" rel="noreferrer noopener"' : '';
         ?>
-        <li class="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-rule py-8">
+        <li data-slot="detent-entry" class="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-rule py-8">
             <span class="folio"><span class="pos"><?= $num ?></span></span>
             <div>
                 <h2 class="font-display text-2xl font-medium leading-snug text-foreground sm:text-3xl">
-                    <a href="<?= htmlspecialchars($p['href']) ?>"<?= $rel ?> class="link-quiet"><?= htmlspecialchars($p['title']) ?></a>
+                    <a data-slot="detent-entry-link" href="<?= htmlspecialchars($p['href']) ?>"<?= $rel ?> class="link-quiet"><?= htmlspecialchars($p['title']) ?></a>
                 </h2>
                 <p class="mt-3 max-w-prose text-[1.0625rem] leading-relaxed text-muted-foreground">
                     <?= htmlspecialchars($p['body']) ?>

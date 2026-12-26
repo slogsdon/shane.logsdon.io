@@ -1,3 +1,6 @@
+@import '../../resources/detent/core.css';
+@import '../../resources/detent/editorial.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -93,7 +96,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background;
     font-feature-settings: "kern";
     font-size: 17px;             /* v2 body — real publication scale */
     line-height: 1.65;
@@ -107,11 +110,6 @@
   a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  :focus-visible {
-    outline: 2px solid hsl(var(--foreground));
-    outline-offset: 3px;
   }
 
   h1, h2, h3, h4 {
@@ -155,6 +153,14 @@
     color: #e2e8f0;
     @apply p-4 overflow-x-auto my-6 text-sm leading-relaxed;
     font-family: 'JetBrains Mono', monospace;
+  }
+  .prose :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+  .prose iframe[width="560"][height="315"] {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .prose code {
     font-family: 'JetBrains Mono', monospace;
@@ -538,10 +544,7 @@
   @media (hover: hover) and (pointer: fine) {
     .filter-tab:hover { color: hsl(var(--foreground)); }
   }
-  /* aria-current is the selected state now that a tab is a link to a real
-     route rather than a button toggling rows in place. aria-selected is kept
-     for the component library, which still shows the tablist form. */
-  .filter-tab[aria-selected="true"],
+  .filter-tab[aria-pressed="true"],
   .filter-tab[aria-current="page"] {
     color: hsl(var(--foreground));
     border-bottom-color: hsl(var(--foreground));

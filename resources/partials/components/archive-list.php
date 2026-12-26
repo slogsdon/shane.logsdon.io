@@ -28,7 +28,7 @@ $total = count($posts);
 $index = 0;
 ?>
 
-<?php /* Index strip: count folio plus year filters. The year tabs FILTER one
+<?php /* Index strip: count folio plus year filters. The year buttons filter one
          continuous descending list. They do not group it, and "all" is the
          default so the page is complete before any script runs. */ ?>
 <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-y border-rule py-3" id="archive-filters">
@@ -36,10 +36,10 @@ $index = 0;
         <span class="pos"><?= str_pad($total, 3, '0', STR_PAD_LEFT) ?></span>
         <span>entries</span>
     </p>
-    <div class="flex flex-wrap items-baseline gap-x-5 gap-y-2" role="tablist" aria-label="Filter by year">
-        <button role="tab" aria-selected="true" data-year="all" class="archive-year-btn filter-tab">all</button>
+    <div hidden class="flex-wrap items-baseline gap-x-5 gap-y-2" role="group" aria-label="Filter by year">
+        <button type="button" data-slot="button" aria-pressed="true" data-year="all" class="archive-year-btn filter-tab">all</button>
         <?php foreach ($years as $year): ?>
-        <button role="tab" aria-selected="false" data-year="<?= $year ?>" class="archive-year-btn filter-tab"><?= $year ?></button>
+        <button type="button" data-slot="button" aria-pressed="false" data-year="<?= $year ?>" class="archive-year-btn filter-tab"><?= $year ?></button>
         <?php endforeach; ?>
     </div>
 </div>
@@ -62,7 +62,7 @@ $index = 0;
         : ($post->category ?? '');
     $postUrl = sprintf('/archive/%s/%s/', $year, $postSlug);
 ?>
-<article class="group relative grid grid-cols-12 gap-4 border-t border-rule py-8 sm:py-10 archive-card"
+<article data-slot="detent-entry" class="grid grid-cols-12 gap-4 border-t border-rule py-8 sm:py-10 archive-card"
          data-year="<?= $year ?>">
     <div class="col-span-12 sm:col-span-2">
         <p class="folio">
@@ -74,7 +74,7 @@ $index = 0;
 
     <div class="col-span-12 sm:col-span-7">
         <h3 class="font-display text-xl font-medium leading-snug text-foreground sm:text-2xl">
-            <a href="<?= $postUrl ?>" class="row-title-link">
+            <a href="<?= $postUrl ?>" data-slot="detent-entry-link" class="row-title-link">
                 <?= htmlspecialchars($post->title) ?>
             </a>
         </h3>
@@ -107,7 +107,8 @@ $index = 0;
 
 <script>
 (function () {
-    var btns = document.querySelectorAll('.archive-year-btn');
+    var filters = document.querySelector('#archive-filters [role=group]');
+    var btns = filters.querySelectorAll('.archive-year-btn');
     function showYear(targetYear) {
         document.querySelectorAll('.archive-card').forEach(function (card) {
             // Not the `hidden` attribute: these rows carry Tailwind's `grid`
@@ -118,10 +119,12 @@ $index = 0;
     btns.forEach(function (btn) {
         btn.addEventListener('click', function () {
             btns.forEach(function (b) {
-                b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+                b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
             });
             showYear(btn.dataset.year);
         });
     });
+    filters.hidden = false;
+    filters.classList.add('flex');
 })();
 </script>

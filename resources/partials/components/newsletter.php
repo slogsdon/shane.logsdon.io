@@ -25,10 +25,10 @@ $kitAction = 'https://app.kit.com/forms/' . rawurlencode($kitFormId) . '/subscri
                 <form action="<?= htmlspecialchars($kitAction) ?>" method="post"
                       class="mt-5 flex flex-wrap items-baseline gap-3">
                     <label class="sr-only" for="newsletter-email">Email address</label>
-                    <input id="newsletter-email" type="email" name="email_address" required autocomplete="email"
+                    <input data-slot="input" id="newsletter-email" type="email" name="email_address" required autocomplete="email"
                            placeholder="you@example.com"
-                           class="min-w-0 flex-1 border-b border-rule bg-transparent py-2 text-[1rem] text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none">
-                    <button type="submit" class="btn-arrow btn-arrow--accent">Subscribe</button>
+                           class="min-w-0 flex-1 border-b py-2 text-base placeholder:text-muted-foreground">
+                    <button data-slot="button" type="submit" class="btn-arrow btn-arrow--accent">Subscribe</button>
                 </form>
             </div>
         </div>

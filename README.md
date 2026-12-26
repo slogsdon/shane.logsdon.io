@@ -10,8 +10,26 @@ composer develop
 ## Build
 
 ```bash
+npm ci
+npm run build:css
 composer build
+php scripts/check-detent.php
 ```
+
+## Detent UI
+
+The static build uses a CSS subset of [Detent UI](https://github.com/slogsdon/detent-ui/tree/875835ecea80904de7158509d1d761341d4d880c).
+`resources/detent/core.css` vendors the app root, control, focus and touch rules
+from the app recipe and ui-sdk theme. Refresh those rules together with their
+source revision and notices. No private package access or client runtime is needed.
+
+`resources/detent/editorial.css` binds the publication tokens to Detent and
+defines the local entry recipe. Give each `detent-entry` one real
+`detent-entry-link` anchor. Sibling links keep independent hit targets.
+Keep category routes and forms native. Archive filters appear once bound.
+Rebuild and commit `public/_/site.css` after changing either stylesheet.
+Check keyboard focus and secondary links at 390px and 1280px, including
+the archive with scripting disabled.
 
 ## Professional principles and practices
 
