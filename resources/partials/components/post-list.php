@@ -67,7 +67,7 @@ $index = 0;
         : ($post->category ?? '');
     $postUrl = sprintf('/%s/%s/%s/', $slug, $post->category, $postSlug);
 ?>
-<article class="group relative grid grid-cols-12 gap-4 border-t border-rule py-8 sm:py-10" data-category="<?= htmlspecialchars($post->category ?? '') ?>">
+<article data-slot="detent-entry" class="grid grid-cols-12 gap-4 border-t border-rule py-8 sm:py-10" data-category="<?= htmlspecialchars($post->category ?? '') ?>">
     <div class="col-span-12 sm:col-span-2">
         <p class="folio">
             <span class="pos"><?= $num ?></span>
@@ -78,7 +78,7 @@ $index = 0;
 
     <div class="col-span-12 sm:col-span-7">
         <h3 class="font-display text-xl font-medium leading-snug text-foreground sm:text-2xl">
-            <a href="<?= $postUrl ?>" class="row-title-link">
+            <a href="<?= $postUrl ?>" data-slot="detent-entry-link" class="row-title-link">
                 <?= htmlspecialchars($post->title) ?>
             </a>
         </h3>

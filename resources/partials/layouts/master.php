@@ -117,7 +117,7 @@ $imageAlt = !empty($imageAlt) ? $imageAlt : 'Shane Logsdon';
 
 </head>
 
-<body>
+<body data-slot="detent-app">
 <?= $this->section('content'); ?>
 
 <script>
