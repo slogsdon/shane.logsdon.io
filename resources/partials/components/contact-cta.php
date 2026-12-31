@@ -1,7 +1,7 @@
 <?php
 $ctaEyebrow = isset($ctaEyebrow) ? $ctaEyebrow : 'Stay in touch';
-$ctaTitle   = isset($ctaTitle)   ? $ctaTitle   : 'Networking, openly.';
-$ctaBody    = isset($ctaBody)    ? $ctaBody     : 'I write and connect with operators building developer-first products and payment systems. Follow along on LinkedIn. That\'s where conversations happen.';
+$ctaTitle   = isset($ctaTitle)   ? $ctaTitle   : 'Developer platforms and payments';
+$ctaBody    = isset($ctaBody)    ? $ctaBody     : 'I’d like to hear how you’re building developer tools and payment systems.';
 ?>
 <section class="inversion mt-24 px-6 py-20 sm:py-24">
     <div class="mx-auto grid max-w-editorial grid-cols-12 gap-6">
@@ -20,7 +20,6 @@ $ctaBody    = isset($ctaBody)    ? $ctaBody     : 'I write and connect with oper
                    target="_blank"
                    rel="noreferrer noopener"
                    class="btn-arrow">Follow on LinkedIn</a>
-                <span class="smallcaps">/in/shanelogsdon</span>
             </div>
         </div>
     </div>

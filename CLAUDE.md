@@ -42,3 +42,7 @@ Components: `design/shane-personal-v2/components/components.html` (browsable lib
 - Follow existing partial structure; prefer a partial over inlining a repeated block.
 - Never reference Claude in commit messages. Conventional commits (`feat:`, `fix:`, `content:`, `design:`, `refactor:`).
 - Content edits to articles run through the writing skills (`humanize` → `ms-style-pass`) before publish.
+
+## UI review
+
+Use the [50 UI checks](docs/ui-review.md) before design and during both screenshot passes. Report removals and deliberate exceptions.

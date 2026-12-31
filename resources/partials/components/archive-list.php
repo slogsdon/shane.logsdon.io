@@ -32,7 +32,7 @@ $index = 0;
          continuous descending list. They do not group it, and "all" is the
          default so the page is complete before any script runs. */ ?>
 <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-y border-rule py-3" id="archive-filters">
-    <p class="folio">
+    <p class="folio" role="status">
         <span class="pos"><?= str_pad($total, 3, '0', STR_PAD_LEFT) ?></span>
         <span>entries</span>
     </p>
@@ -107,23 +107,42 @@ $index = 0;
 
 <script>
 (function () {
-    var filters = document.querySelector('#archive-filters [role=group]');
-    var btns = filters.querySelectorAll('.archive-year-btn');
-    function showYear(targetYear) {
-        document.querySelectorAll('.archive-card').forEach(function (card) {
-            // Not the `hidden` attribute: these rows carry Tailwind's `grid`
-            // class, whose display wins over [hidden] { display: none }.
-            card.style.display = (targetYear === 'all' || card.dataset.year === targetYear) ? '' : 'none';
+    const strip = document.getElementById('archive-filters');
+    const filters = strip.querySelector('[role=group]');
+    const buttons = [...filters.querySelectorAll('[data-year]')];
+    const cards = document.querySelectorAll('.archive-card');
+    const count = strip.querySelector('.pos');
+
+    function showYear() {
+        const url = new URL(window.location.href);
+        const requested = url.searchParams.get('year');
+        const year = buttons.some(button => button.dataset.year === requested) ? requested : 'all';
+        if (year === 'all' && url.searchParams.has('year')) {
+            url.searchParams.delete('year');
+            history.replaceState(history.state, '', url);
+        }
+        let visible = 0;
+        cards.forEach(card => {
+            card.hidden = year !== 'all' && card.dataset.year !== year;
+            if (!card.hidden) visible++;
         });
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.year === year)));
+        count.textContent = String(visible).padStart(3, '0');
+        count.nextElementSibling.textContent = visible === 1 ? 'entry' : 'entries';
     }
-    btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            btns.forEach(function (b) {
-                b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-            });
-            showYear(btn.dataset.year);
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const url = new URL(window.location.href);
+            const year = button.dataset.year;
+            if (year === 'all') url.searchParams.delete('year');
+            else url.searchParams.set('year', year);
+            if (url.href !== window.location.href) history.pushState(history.state, '', url);
+            showYear();
         });
     });
+    window.addEventListener('popstate', showYear);
+    showYear();
     filters.hidden = false;
     filters.classList.add('flex');
 })();

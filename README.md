@@ -55,3 +55,9 @@ The following directories and their contents are copyright Shane Logsdon. You ma
 - `pages/decks/`
 
 All other directories and files are MIT Licensed. See [LICENSE](https://github.com/slogsdon/slogsdon.github.io/blob/master/LICENSE) for more details.
+
+## Interface review
+
+Keep the six page architectures, Fraunces, olive accents and technical drawings. Running heads identify the publication and date. Folios are stable references, including when filtered. Hairlines and sheet frames define the publication structure. Category and tag links use static routes. Archive year uses `?year=2015`.
+
+Reload a year, navigate Back and Forward, then choose all. Check count and permanent folios. Invalid years and script-free visits must show the complete archive. See the [full checklist](docs/ui-review.md).
