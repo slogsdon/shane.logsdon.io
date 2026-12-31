@@ -24,12 +24,10 @@ $articleCount = count($activeArticles);
 
 <!-- HERO -->
 <section class="relative overflow-hidden">
-    <div class="grid-paper absolute inset-0" style="opacity:0.55;" aria-hidden="true"></div>
-
     <div class="relative mx-auto max-w-editorial field-edge pb-32 pt-20 sm:pt-28">
         <div class="running-head" aria-hidden="true">
-            <span>shane logsdon &middot; field notes</span>
-            <span data-locale-tz="America/Kentucky/Louisville">louisville &middot; <span data-locale-offset>gmt&minus;5</span></span>
+            <span>Field notes</span>
+            <span data-locale-tz="America/Kentucky/Louisville">Louisville <span class="whitespace-nowrap" data-locale-offset>gmt&minus;5</span></span>
         </div>
 
         <h1 class="mt-12 max-w-[18ch] font-display font-normal text-foreground"
@@ -52,7 +50,7 @@ $articleCount = count($activeArticles);
             I also run a small
             <a class="link-quiet" href="/services/">web presence practice</a>
             for local business owners, covering
-            <a class="link-quiet" href="/services/">website build, AEO, and ongoing management</a>.
+            website builds, AEO, and ongoing management.
         </p>
     </div>
 </section>
@@ -60,12 +58,9 @@ $articleCount = count($activeArticles);
 <!-- FEATURED ARTICLES -->
 <section class="mx-auto max-w-editorial px-6 pt-24">
     <header class="mb-10 flex items-baseline justify-between gap-6 border-t border-rule pt-6">
-        <div>
-            <p class="smallcaps">selected writing</p>
-            <h2 class="mt-3 font-display text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-                Featured articles
-            </h2>
-        </div>
+        <h2 class="font-display text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+            Featured articles
+        </h2>
         <a href="/articles/" class="btn-arrow hidden sm:inline">All articles</a>
     </header>
 

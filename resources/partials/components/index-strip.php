@@ -52,10 +52,13 @@ if ($stripSlug === 'articles') {
     </p>
 
     <?php if ($tabs): ?>
-    <nav class="flex flex-wrap items-baseline gap-x-4 gap-y-2 sm:gap-x-5" aria-label="Browse articles by category">
+    <nav class="flex flex-wrap items-baseline gap-x-4 gap-y-2 sm:gap-x-5" aria-label="Browse articles">
         <?php foreach ($tabs as $tab): ?>
         <a class="filter-tab" href="<?= $tab['href'] ?>"<?= $stripCurrent === $tab['slug'] ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($tab['label']) ?></a>
         <?php endforeach; ?>
+        <?php if ($stripSlug === 'articles'): ?>
+        <a class="filter-tab" href="/articles/tags/">Browse by tag</a>
+        <?php endif; ?>
     </nav>
     <?php elseif ($stripCurrent === 'all'): ?>
     <p class="smallcaps">archive</p>

@@ -404,3 +404,8 @@ links, canonical, stylesheet, and sitemap verified.
 - [x] CSS/site builds and token check pass; browser checks at 390px and 1280px
   confirm outline, top divider, and internal dividers resolve to `#d6d8de`.
 - [ ] Sync Penpot's visual file: connector unavailable; browser editor requires sign-in.
+
+## Full UI review
+
+- [x] Apply the 50 checks to the homepage, shared list controls and archive.
+- [x] Verify year links, browser history, counts, stable folios and the script-free archive.

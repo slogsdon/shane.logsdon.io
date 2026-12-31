@@ -18,8 +18,7 @@ $this->layout('partials::layouts/main', [
         <?= htmlspecialchars($title) ?>
     </h1>
     <p class="mt-8 max-w-prose text-[1.0625rem] leading-relaxed text-muted-foreground">
-        Historical writing maintained for reference. Core concepts may still apply,
-        but specific details may be outdated.
+        Older writing and talks. Code samples and links may be out of date.
     </p>
 </section>
 
